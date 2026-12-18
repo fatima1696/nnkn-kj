@@ -1,0 +1,18 @@
+{
+  "title": "The Empty Swing — 22 Years of Waiting",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "voice": "en-US-AndrewNeural",
+  "voiceRate": "+0%",
+  "captionStyle": {
+    "fontFamily": "Montserrat, 'Arial Black', Impact, sans-serif",
+    "fontSizePx": 66,
+    "bottomPercent": 18,
+    "textColor": "#FFFFFF",
+    "highlightColor": "#FFD43B",
+    "strokeColor": "#111111",
+    "strokeWidthPx": 10,
+    "maxWordsPerChunk": 4
+  }
+}

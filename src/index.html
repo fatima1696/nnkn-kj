@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cel-Shaded 3D Story Engine (9:16)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0d12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', 'Arial Black', Impact, sans-serif;
+    }
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: calc(100vh * 9 / 16);
+      max-height: calc(100vw * 16 / 9);
+      overflow: hidden;
+      background: #111;
+    }
+    canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #badge {
+      position: absolute;
+      top: 5.5%;
+      right: 5%;
+      display: none;
+      color: #fff;
+      font-size: clamp(16px, 2.4vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      -webkit-text-stroke: 4px #111;
+      paint-order: stroke fill;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.65);
+      pointer-events: none;
+    }
+    #captions {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 16%;
+      text-align: center;
+      font-size: clamp(28px, 6.2vw, 68px);
+      font-weight: 900;
+      line-height: 1.18;
+      color: #ffffff;
+      -webkit-text-stroke: 10px #111111;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 14px rgba(0, 0, 0, 0.72);
+      pointer-events: none;
+    }
+    .cap-word {
+      display: inline-block;
+      margin: 0 0.1em;
+    }
+    .cap-word.active {
+      color: #ffd43b;
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="badge"></div>
+    <div id="captions"></div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

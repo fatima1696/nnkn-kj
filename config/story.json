@@ -1,0 +1,229 @@
+{
+  "title": "The Empty Swing",
+  "defaultVoice": "en-US-AndrewNeural",
+  "shots": [
+    {
+      "id": "shot_01_hook",
+      "scene": "majlis",
+      "mood": "cool",
+      "camera": "closeup_hero",
+      "durationSec": 4.2,
+      "sfx": "soft_whoosh",
+      "narration": "You are asking me to let you go? Yes. I have to.",
+      "actors": {
+        "hero": { "present": true, "age": "young", "emotion": "shocked", "gesture": "talk_left", "speaking": true },
+        "partner": { "present": false }
+      }
+    },
+    {
+      "id": "shot_02_rings_intro",
+      "scene": "rings",
+      "mood": "night",
+      "camera": "rings_together",
+      "durationSec": 4.8,
+      "sfx": "ring_chime",
+      "narration": "For twenty-two years, this orchard keeper and his wife shared one quiet home.",
+      "ringMode": "together"
+    },
+    {
+      "id": "shot_03_empty_swing",
+      "scene": "farm",
+      "mood": "warm",
+      "camera": "swing_pan",
+      "durationSec": 4.8,
+      "sfx": "wind_chime",
+      "narration": "He built a wooden swing under the palms, waiting for laughter that never came.",
+      "farmMode": "empty_swing",
+      "actors": { "hero": { "present": false } }
+    },
+    {
+      "id": "shot_04_clinic_news",
+      "scene": "clinic",
+      "mood": "clinical",
+      "camera": "clinic_two_shot",
+      "durationSec": 5.2,
+      "sfx": "clinic_beep",
+      "narration": "Medical tests were clear. The problem was his, not hers.",
+      "clinicMode": "consultation",
+      "actors": {
+        "hero": { "present": true, "age": "young", "emotion": "sad", "gesture": "rest", "speaking": false },
+        "doctor": { "present": true, "gender": "male", "emotion": "serious", "gesture": "talk_right", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_05_first_parting",
+      "scene": "majlis",
+      "mood": "cool",
+      "camera": "closeup_partner",
+      "durationSec": 6.4,
+      "sfx": "soft_whoosh",
+      "narration": "One evening she told him softly, you have been kind to me, but I still dream of being a mother.",
+      "actors": {
+        "hero": { "present": true, "age": "young", "emotion": "sad", "gesture": "rest", "speaking": false },
+        "partner": { "present": true, "cloak": "burgundy", "emotion": "tearful", "gesture": "plead", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_06_rings_apart",
+      "scene": "rings",
+      "mood": "night",
+      "camera": "rings_split",
+      "durationSec": 4.8,
+      "sfx": "ring_split",
+      "narration": "He refused to hold her back. With heavy hearts, they parted ways.",
+      "ringMode": "separate"
+    },
+    {
+      "id": "shot_07_second_chapter",
+      "scene": "majlis",
+      "mood": "warm",
+      "camera": "two_shot_wide",
+      "durationSec": 6.2,
+      "sfx": "clock_tick",
+      "narration": "Years later he married again, hoping for companionship, yet five quiet years passed the same way.",
+      "actors": {
+        "hero": { "present": true, "age": "middle", "emotion": "calm", "gesture": "wave", "speaking": false },
+        "partner": { "present": true, "cloak": "purple", "emotion": "sad", "gesture": "plead", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_08_farm_talk",
+      "scene": "farm",
+      "mood": "warm",
+      "camera": "courtyard_walk",
+      "durationSec": 6.8,
+      "sfx": "soft_whoosh",
+      "narration": "By sixty-eight, his beard had turned silver. A visiting carpenter asked why he lived all alone.",
+      "farmMode": "courtyard_talk",
+      "actors": {
+        "hero": { "present": true, "age": "elder", "emotion": "tired", "gesture": "talk_left", "speaking": true },
+        "friend": { "present": true, "emotion": "happy", "gesture": "wave", "speaking": false }
+      }
+    },
+    {
+      "id": "shot_09_mountain_town",
+      "scene": "city_highway",
+      "mood": "warm",
+      "camera": "city_reveal",
+      "durationSec": 6.5,
+      "sfx": "soft_whoosh",
+      "narration": "My sister in the mountain town also never had children, the carpenter said. Neither of you should grow old alone.",
+      "roadMode": "mountain_city",
+      "actors": {
+        "partner": { "present": true, "cloak": "teal", "emotion": "gentle", "gesture": "rest", "speaking": false }
+      }
+    },
+    {
+      "id": "shot_10_permit_stamp",
+      "scene": "document",
+      "mood": "warm",
+      "camera": "doc_overhead",
+      "durationSec": 4.4,
+      "sfx": "stamp_thud",
+      "narration": "He signed the travel papers, made the journey, and brought her home.",
+      "docMode": "permit"
+    },
+    {
+      "id": "shot_11_valley_drive",
+      "scene": "city_highway",
+      "mood": "warm",
+      "camera": "car_track",
+      "durationSec": 4.8,
+      "sfx": "car_drive",
+      "narration": "They moved to a peaceful valley town where the neighbors welcomed them warmly.",
+      "roadMode": "desert_drive"
+    },
+    {
+      "id": "shot_12_neighbor_coffee",
+      "scene": "majlis",
+      "mood": "warm",
+      "camera": "three_shot_coffee",
+      "durationSec": 6.6,
+      "sfx": "soft_whoosh",
+      "badge": "A neighbor's morning tonic",
+      "narration": "Over coffee, a neighbor said, never close the door on hope. Pray sincerely, and try a simple morning honey and pollen tonic.",
+      "actors": {
+        "hero": { "present": false },
+        "partner": { "present": true, "cloak": "teal", "emotion": "curious", "gesture": "talk_left", "speaking": false },
+        "neighbor": { "present": true, "cloak": "ochre", "emotion": "happy", "gesture": "talk_right", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_13_night_prayer",
+      "scene": "prayer",
+      "mood": "night",
+      "camera": "prayer_push",
+      "durationSec": 5.2,
+      "sfx": "warm_chime",
+      "narration": "That night under the quiet moon, she raised her hands and prayed with all her heart.",
+      "actors": {
+        "partner": { "present": true, "cloak": "teal", "emotion": "tearful", "gesture": "pray", "speaking": false }
+      }
+    },
+    {
+      "id": "shot_14_morning_routine",
+      "scene": "majlis",
+      "mood": "warm",
+      "camera": "two_shot_wide",
+      "durationSec": 5.4,
+      "sfx": "clock_tick",
+      "narration": "Every morning before sunrise, they shared that simple cup together and smiled.",
+      "actors": {
+        "hero": { "present": true, "age": "elder", "emotion": "joyous", "gesture": "hold_cup", "speaking": true },
+        "partner": { "present": true, "cloak": "teal", "emotion": "happy", "gesture": "talk_right", "speaking": false }
+      }
+    },
+    {
+      "id": "shot_15_ultrasound",
+      "scene": "clinic",
+      "mood": "clinical",
+      "camera": "ultrasound_zoom",
+      "durationSec": 5.8,
+      "sfx": "clinic_beep",
+      "narration": "Two months later she felt dizzy and visited the clinic. The screen revealed what nobody expected.",
+      "clinicMode": "ultrasound",
+      "actors": {
+        "partner": { "present": true, "cloak": "teal", "emotion": "joyous", "gesture": "rest", "speaking": false },
+        "doctor": { "present": true, "gender": "female", "emotion": "happy", "gesture": "talk_right", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_16_city_return",
+      "scene": "city_highway",
+      "mood": "warm",
+      "camera": "car_skyline",
+      "durationSec": 5.0,
+      "sfx": "car_drive",
+      "narration": "Stunned, he drove straight back to the city specialist who had once told him it was impossible.",
+      "roadMode": "city_skyline"
+    },
+    {
+      "id": "shot_17_doctor_amazed",
+      "scene": "clinic",
+      "mood": "clinical",
+      "camera": "clinic_two_shot",
+      "durationSec": 6.2,
+      "sfx": "warm_chime",
+      "narration": "The doctor stared at the new results in disbelief. Something has changed, he whispered. You can have children.",
+      "clinicMode": "consultation",
+      "actors": {
+        "hero": { "present": true, "age": "elder", "emotion": "tearful_happy", "gesture": "talk_left", "speaking": true },
+        "doctor": { "present": true, "gender": "male", "emotion": "joyous", "gesture": "wave", "speaking": true }
+      }
+    },
+    {
+      "id": "shot_18_finale_family",
+      "scene": "farm",
+      "mood": "sunset",
+      "camera": "finale_pullback",
+      "durationSec": 7.6,
+      "sfx": "finale_chime",
+      "narration": "Today, that wooden swing is no longer empty. After decades of patience, he hears two little voices call him Dad. Never give up hope.",
+      "farmMode": "family_finale",
+      "actors": {
+        "hero": { "present": true, "age": "elder", "emotion": "joyous", "gesture": "wave", "speaking": false },
+        "partner": { "present": true, "cloak": "teal", "emotion": "joyous", "gesture": "wave", "speaking": false }
+      }
+    }
+  ]
+}
