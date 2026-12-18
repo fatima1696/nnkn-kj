@@ -29,7 +29,7 @@ jobs:
       - name: Generate narration audio, word timings, and Foley SFX
         env:
           TTS_VOICE: ${{ inputs.voice || 'en-US-AndrewNeural' }}
-        run: npm run audio
+        run: python3 scripts/generate-audio.py && python3 scripts/generate-sfx.py
       - name: Upload generated audio and timing manifest
         uses: actions/upload-artifact@v4
         with:
@@ -50,13 +50,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
       - name: Download audio and timing manifest
         uses: actions/download-artifact@v4
         with:
           name: audio-and-timings
       - name: Install FFmpeg, Node dependencies, and Playwright Chromium
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg && npm ci && npx playwright install chromium --with-deps
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg && npm install && npx playwright install chromium --with-deps
       - name: Verify Vite production bundle
         run: npm run build
       - name: Render assigned frame chunk
