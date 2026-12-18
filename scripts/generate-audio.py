@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate per-shot narration MP3s via edge-tts and build audio-driven config/timings.json."""
+"""Generate per-shot narration MP3s via edge-tts with retry/backoff and build config/timings.json."""
 
 import asyncio
 import json
@@ -20,6 +20,13 @@ STORY_CFG = json.loads((ROOT / "config" / "story.json").read_text(encoding="utf-
 AUDIO_DIR = ROOT / "audio" / "shots"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
+FALLBACK_VOICES = [
+    "en-US-AndrewNeural",
+    "en-US-GuyNeural",
+    "en-US-ChristopherNeural",
+    "en-US-BrianNeural",
+]
+
 
 def probe_duration(path: Path) -> float:
     out = subprocess.check_output(
@@ -38,17 +45,16 @@ def probe_duration(path: Path) -> float:
     return float(out)
 
 
-async def synth_shot(shot: dict, voice: str, rate: str) -> dict:
-    shot_id = shot["id"]
-    text = shot["narration"].strip()
-    mp3_path = AUDIO_DIR / f"{shot_id}.mp3"
-
+async def synth_once(text: str, voice: str, rate: str, mp3_path: Path) -> list:
     communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
     words = []
+    audio_bytes = 0
     with open(mp3_path, "wb") as f:
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
-                f.write(chunk["data"])
+                data = chunk["data"]
+                f.write(data)
+                audio_bytes += len(data)
             elif chunk["type"] == "WordBoundary":
                 start_sec = chunk["offset"] / 10_000_000.0
                 dur_sec = chunk["duration"] / 10_000_000.0
@@ -59,12 +65,39 @@ async def synth_shot(shot: dict, voice: str, rate: str) -> dict:
                         "end": round(start_sec + dur_sec, 4),
                     }
                 )
+    if audio_bytes == 0:
+        raise RuntimeError("Edge TTS returned 0 audio bytes.")
+    return words
+
+
+async def synth_shot(shot: dict, primary_voice: str, rate: str) -> dict:
+    shot_id = shot["id"]
+    text = shot["narration"].strip()
+    mp3_path = AUDIO_DIR / f"{shot_id}.mp3"
+
+    voices_to_try = [primary_voice] + [v for v in FALLBACK_VOICES if v != primary_voice]
+    words = []
+    last_err = None
+
+    for attempt in range(1, 7):
+        voice = voices_to_try[0] if attempt <= 4 else voices_to_try[(attempt - 4) % len(voices_to_try)]
+        try:
+            print(f"[TTS] Synthesizing {shot_id} ({voice}, attempt {attempt}/6)...", flush=True)
+            words = await synth_once(text, voice, rate, mp3_path)
+            last_err = None
+            break
+        except Exception as err:
+            last_err = err
+            wait_sec = min(15, 2 * attempt)
+            print(f"[TTS] Transient error on {shot_id}: {err}. Retrying in {wait_sec}s...", flush=True)
+            await asyncio.sleep(wait_sec)
+
+    if last_err is not None:
+        raise last_err
 
     actual_dur = probe_duration(mp3_path)
-    # Add clean breathing tail so narration never clips at cut boundaries
     padded_dur = round(actual_dur + 0.35, 3)
 
-    # Fallback word timing if a voice omits WordBoundary events
     if not words:
         tokens = text.split()
         step = actual_dur / max(1, len(tokens))
@@ -95,7 +128,6 @@ async def main() -> None:
     cursor_frame = 0
 
     for shot in STORY_CFG["shots"]:
-        print(f"[TTS] Synthesizing {shot['id']} ({voice})...")
         meta = await synth_shot(shot, voice, rate)
         frame_count = max(15, round(meta["durationSec"] * fps))
         meta["startFrame"] = cursor_frame
@@ -104,6 +136,7 @@ async def main() -> None:
         meta["startSec"] = round(cursor_frame / fps, 4)
         cursor_frame += frame_count
         shot_timings.append(meta)
+        await asyncio.sleep(0.8)
 
     timings_payload = {
         "fps": fps,
